@@ -1,18 +1,32 @@
 import Layout from '@/components/layout/Layout';
-import { User } from 'lucide-react';
+
+// Import team member images
+import lebohangLetsie from '@/assets/team/lebohang-letsie.jpg';
+import malehloholonoMosala from '@/assets/team/malehlohonolo-mosala.jpg';
+import semonkongThabo from '@/assets/team/semonkong-thabo.jpg';
+import liketsoMohapi from '@/assets/team/liketso-mohapi.jpg';
+import thaboNtsasa from '@/assets/team/thabo-ntsasa.jpg';
+import mphoKoatsa from '@/assets/team/mpho-koatsa.jpg';
+import kabeloMoeti from '@/assets/team/kabelo-moeti.jpg';
+import sebolongoaneKoatsa from '@/assets/team/sebolongoane-koatsa.jpg';
+import ntebohengMokete from '@/assets/team/nteboheng-mokete.jpg';
 
 const Executive = () => {
   const executiveMembers = [
-    { name: 'Mr. Lebohang Letsie', title: 'Chairperson', institution: 'National University of Lesotho' },
-    { name: 'Ms. Malehlohonolo Mosala', title: 'Vice Chairperson', institution: 'Lesotho College of Education' },
-    { name: 'Mr. Semonkong Thabo', title: 'Secretary', institution: 'Lerotholi Polytechnic' },
-    { name: 'Ms. Liketso Mohapi', title: 'Treasurer', institution: 'Limkokwing University' },
-    { name: 'Mr. Thabo Ntsasa', title: 'Member', institution: 'National Health Training College' },
-    { name: 'Ms. Mpho Koatsa', title: 'Member', institution: 'Mount Moorosi College' },
-    { name: 'Mr. Kabelo Moeti', title: 'Member', institution: 'Scott College of Nursing' },
-    { name: 'Ms. Sebolongoane Koatsa', title: 'Member', institution: 'Paray School of Nursing' },
-    { name: 'Mr. Nteboheng Mokete', title: 'Member', institution: 'LVTMA' },
+    { name: 'Mr. Lebohang Letsie', title: 'Chairperson', institution: 'National University of Lesotho', image: lebohangLetsie },
+    { name: 'Ms. Malehlohonolo Mosala', title: 'Vice Chairperson', institution: 'Lesotho College of Education', image: malehloholonoMosala },
+    { name: 'Mr. Semonkong Thabo', title: 'Secretary', institution: 'Lerotholi Polytechnic', image: semonkongThabo },
+    { name: 'Ms. Liketso Mohapi', title: 'Treasurer', institution: 'Limkokwing University', image: liketsoMohapi },
+    { name: 'Mr. Thabo Ntsasa', title: 'Member', institution: 'National Health Training College', image: thaboNtsasa },
+    { name: 'Ms. Mpho Koatsa', title: 'Member', institution: 'Mount Moorosi College', image: mphoKoatsa },
+    { name: 'Mr. Kabelo Moeti', title: 'Member', institution: 'Scott College of Nursing', image: kabeloMoeti },
+    { name: 'Ms. Sebolongoane Koatsa', title: 'Member', institution: 'Paray School of Nursing', image: sebolongoaneKoatsa },
+    { name: 'Mr. Nteboheng Mokete', title: 'Member', institution: 'LVTMA', image: ntebohengMokete },
   ];
+
+  // Split into two rows: first 5, then 4
+  const firstRow = executiveMembers.slice(0, 5);
+  const secondRow = executiveMembers.slice(5);
 
   return (
     <Layout>
@@ -34,12 +48,31 @@ const Executive = () => {
 
           <h2 className="text-xl font-bold mb-8">INTERIM EXECUTIVE COMMITTEE</h2>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-            {executiveMembers.map((member, index) => (
+          {/* First row - 5 members */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 mb-8">
+            {firstRow.map((member, index) => (
               <div key={index} className="team-card">
-                <div className="team-image bg-gradient-to-br from-muted to-muted/50 flex items-center justify-center">
-                  <User className="w-12 h-12 text-muted-foreground" />
-                </div>
+                <img 
+                  src={member.image} 
+                  alt={member.name}
+                  className="team-image"
+                />
+                <h3 className="font-semibold text-sm mb-1">{member.name}</h3>
+                <p className="text-xs text-accent font-medium mb-1">{member.title}</p>
+                <p className="text-xs text-muted-foreground">{member.institution}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Second row - 4 members centered */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl mx-auto">
+            {secondRow.map((member, index) => (
+              <div key={index} className="team-card">
+                <img 
+                  src={member.image} 
+                  alt={member.name}
+                  className="team-image"
+                />
                 <h3 className="font-semibold text-sm mb-1">{member.name}</h3>
                 <p className="text-xs text-accent font-medium mb-1">{member.title}</p>
                 <p className="text-xs text-muted-foreground">{member.institution}</p>
