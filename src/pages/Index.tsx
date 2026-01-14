@@ -12,6 +12,7 @@ import {
   FileText,
   ArrowRight
 } from 'lucide-react';
+import heroVideo from '@/assets/hero-video.mp4';
 
 const Index = () => {
   const keyServices = [
@@ -55,9 +56,23 @@ const Index = () => {
 
   return (
     <Layout>
-      {/* Hero Section */}
+      {/* Hero Section with Video Background */}
       <section className="hero-section relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-primary/80" />
+        {/* Video Background */}
+        <div className="absolute inset-0 z-0">
+          <video 
+            autoPlay 
+            loop 
+            muted 
+            playsInline
+            className="w-full h-full object-cover"
+          >
+            <source src={heroVideo} type="video/mp4" />
+          </video>
+          {/* Dark overlay for text readability */}
+          <div className="absolute inset-0 bg-primary/70" />
+        </div>
+        
         <div className="section-container relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
