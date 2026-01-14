@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 import Layout from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
 import { 
@@ -12,9 +13,27 @@ import {
   FileText,
   ArrowRight
 } from 'lucide-react';
-import heroVideo from '@/assets/hero-video.mp4';
+
+// Hero slideshow images
+import heroImage1 from '@/assets/hero/lesotho-students-1.jpg';
+import heroImage2 from '@/assets/hero/lesotho-research-2.jpg';
+import heroImage3 from '@/assets/hero/lesotho-graduation-3.jpg';
+import heroImage4 from '@/assets/hero/lesotho-campus-4.jpg';
+import heroImage5 from '@/assets/hero/lesotho-network-5.jpg';
+
+const heroImages = [heroImage1, heroImage2, heroImage3, heroImage4, heroImage5];
 
 const Index = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  // Auto-rotate images every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
   const keyServices = [
     { icon: Wifi, title: 'High-Speed Connectivity', description: 'Reliable internet infrastructure' },
     { icon: Globe, title: 'Global Research Collaboration', description: 'Connect with researchers worldwide' },
@@ -56,21 +75,42 @@ const Index = () => {
 
   return (
     <Layout>
-      {/* Hero Section with Video Background */}
+      {/* Hero Section with Photo Slideshow */}
       <section className="hero-section relative overflow-hidden">
-        {/* Video Background */}
+        {/* Photo Slideshow Background */}
         <div className="absolute inset-0 z-0">
-          <video 
-            autoPlay 
-            loop 
-            muted 
-            playsInline
-            className="w-full h-full object-cover"
-          >
-            <source src={heroVideo} type="video/mp4" />
-          </video>
+          {heroImages.map((image, index) => (
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              <img 
+                src={image} 
+                alt={`Lesotho Research and Education - Scene ${index + 1}`}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ))}
           {/* Dark overlay for text readability */}
-          <div className="absolute inset-0 bg-primary/70" />
+          <div className="absolute inset-0 bg-primary/60" />
+        </div>
+
+        {/* Slideshow Indicators */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex gap-2">
+          {heroImages.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentImageIndex(index)}
+              className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                index === currentImageIndex 
+                  ? 'bg-accent scale-110' 
+                  : 'bg-white/50 hover:bg-white/80'
+              }`}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
         </div>
         
         <div className="section-container relative z-10">
