@@ -26,10 +26,11 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: MapPin, label: 'Address', value: '123 Main Street, Maseru, Lesotho' },
-    { icon: Phone, label: 'Phone', value: '+266 22 123 456' },
-    { icon: Mail, label: 'Email', value: 'info@lesren.org.ls' },
-    { icon: Clock, label: 'Hours', value: 'Monday - Friday: 8:00 AM - 5:00 PM' },
+    { icon: MapPin, label: 'Address', value: 'C/O Department of Science, Technology and Innovation' },
+
+    { icon: Phone, label: 'Phone', value: '+266-5994-5175 +266-5662-6984' },
+    { icon: Mail, label: 'Email', value: 'lesothoren@gmail.com' },
+    { icon: Clock, label: 'Hours', value: 'Monday - Friday: 8:00 AM - 4:00 PM' },
   ];
 
   return (

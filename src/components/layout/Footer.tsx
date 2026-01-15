@@ -6,13 +6,17 @@ const Footer = () => {
     <footer className="bg-footer text-footer-foreground">
       <div className="section-container py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
           {/* About */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-accent rounded flex items-center justify-center">
-                <span className="text-accent-foreground font-bold text-sm">L</span>
-              </div>
-              <span className="font-bold text-xl">LesREN</span>
+              {/* Logo Image from public folder */}
+              <img 
+                src="/LesRen logo.png" 
+                alt="LesREN Logo" 
+                className="w-20 h-20 object-contain"
+              />
+              {/* <span className="font-bold text-xl">LesREN</span> */}
             </div>
             <p className="text-footer-foreground/70 text-sm mb-4">
               Lesotho Research and Education Network - Connecting institutions for innovation and research.
@@ -59,28 +63,24 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-  <h4 className="font-semibold mb-4">Contact Us</h4>
+            <h4 className="font-semibold mb-4">Contact Us</h4>
+            <div className="text-footer-foreground/70 text-sm space-y-2">
+              <p>C/O Department of Science, Technology and Innovation</p>
+              <p>Post Office Building, Floor 8</p>
+              <p>Maseru 100</p>
+              <p>Phone: +266-5994-5175</p>
+              <p>Alternate: +266-5662-6984</p>
+              <p>Email: lesothoren@gmail.com</p>
+            </div>
+          </div>
+        </div>
 
-  <div className="text-footer-foreground/70 text-sm space-y-2">
-    <p>C/O Department of Science, Technology and Innovation</p>
-    <p>Post Office Building, Floor 8</p>
-    <p>Maseru 100</p>
-
-    {/* <p>Lesotho</p> */}
-
-    <p>Phone: +266-5994-5175</p>
-    <p>Alternate: +266-5662-6984</p>
-    <p>Email: lesothoren@gmail.com</p>
-  </div>
-</div>
-</div>
-
-
+        {/* Footer Bottom */}
         <div className="border-t border-footer-foreground/10 mt-8 pt-8 text-center text-footer-foreground/60 text-sm">
           <p>© 2026 LesREN. All rights reserved.</p>
         </div>
 
-        <div className="  mt-4 pt-4 text-center text-footer-foreground/40 text-sm">
+        <div className="mt-4 pt-4 text-center text-footer-foreground/40 text-sm">
           <p>Designed by Impact School</p>
         </div>
       </div>

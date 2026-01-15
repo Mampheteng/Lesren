@@ -13,38 +13,44 @@ const Challenges = () => {
     {
       icon: Wifi,
       title: 'Limited or Unreliable Connectivity',
-      description: 'Many institutions face challenges with inconsistent internet access, which hampers research and online learning capabilities.',
+      description: 'Many institutions lack dedicated high-speed internet, especially in rural areas. Existing bandwidth is often expensive and congested, making digital teaching, research, or collaboration difficult.',
       image: 'connectivity',
     },
     {
       icon: Building2,
       title: 'Inadequate Institutional ICT Infrastructure',
-      description: 'Limited resources for maintaining and upgrading IT systems affect institutional capacity for digital transformation.',
+      description: 'Outdated computers, servers, and networking equipment. Poor internal campus networks (e.g., no Wi-Fi, weak LANs) that can’t support online learning or data-intensive research.',
       image: 'infrastructure',
     },
     {
       icon: GraduationCap,
       title: 'Limited Access and Digital Skills',
-      description: 'Digital literacy gaps among staff and students limit the effective use of available technology resources.',
+      description: 'Shortage of trained IT staff to maintain systems or support digital transformation. Lack of national capacity-building programs tailored to education and research sectors.',
       image: 'skills',
     },
     {
       icon: Server,
       title: 'Lack of Shared Platforms and Services',
-      description: 'Absence of centralized platforms for collaboration reduces efficiency and increases costs for individual institutions.',
+      description: 'No national access to services like e-learning, cloud storage, or academic content platforms. Institutions operate in silos, duplicating efforts and missing opportunities for resource sharing.',
       image: 'platforms',
     },
     {
       icon: Shield,
       title: 'Cybersecurity and Data Privacy Gaps',
-      description: 'Institutions face increasing cybersecurity threats with limited resources to address them effectively.',
+      description: 'Weak or absent policies for data protection, identity management, and network security increase risks as more systems move online.',
       image: 'security',
     },
     {
       icon: Building2,
       title: 'No Central Coordination Mechanism',
-      description: 'Lack of a unified approach to ICT development leads to duplicated efforts and inconsistent standards across institutions.',
+      description: 'Without an NREN, institutions negotiate individually with ISPs. There’s no unified platform for research collaboration or strategic national initiatives in e-learning and innovation.',
       image: 'coordination',
+    },
+    {
+      icon: GraduationCap,
+      title: 'Unequal Access and Digital Divide',
+      description: 'TVETs, smaller colleges, and rural institutions often fall behind urban universities. Students lack personal devices, stable electricity, or internet at home.',
+      image: 'skills',
     },
   ];
 
@@ -92,11 +98,7 @@ const Challenges = () => {
             <div>
               <h3 className="text-xl font-semibold mb-3">Accessibility</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Accessibility is crucial for ensuring that all users can access and use these systems for their needs, 
-                especially those with disabilities. Without accessible policies and services designed to bridge the digital divide, 
-                significant portions of the population may be unable to fully participate in the digital transformation, limiting the 
-                inclusiveness of platforms, limiting innovation in assistive technologies, and broadening the digital divide across 
-                population in general and between urban and rural communities in particular.
+              Accessibility is crucial for ensuring that all learners and researchers, especially those in rural areas, people with disabilities, and those with limited devices can fully participate in and benefit from digital education and research opportunities. Without inclusive infrastructure and services designed to bridge the digital divide, significant portions of the population risk being excluded, which undermines national development goals. LesREN aims to prioritize accessible, affordable, and adaptable digital solutions to promote equity, social inclusion, and broad-based knowledge sharing across Lesotho.
               </p>
             </div>
           </div>

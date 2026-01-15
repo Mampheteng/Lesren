@@ -143,7 +143,7 @@ const Index: React.FC = () => {
               <Button asChild className="btn-accent">
                 <Link to="/about">Read More</Link>
               </Button>
-              <Button asChild variant="outline" className="border-hero-foreground/30 text-hero-foreground hover:bg-hero-foreground/10">
+              <Button asChild variant="outline" className=" bg-green-600 border-hero-foreground/30 text-hero-foreground hover:bg-hero-foreground/10">
                 <Link to="/contact">Contact Us</Link>
               </Button>
             </div>

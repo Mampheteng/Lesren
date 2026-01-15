@@ -28,7 +28,7 @@ const Header = () => {
             <img
               src="/LesRen logo.png"
               alt="LesREN Logo"
-              className="h-16 w-auto"
+              className="h-24 w-auto"
             />
           </Link>
 
