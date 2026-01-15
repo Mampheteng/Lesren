@@ -19,12 +19,12 @@ const Services = () => {
     },
     {
       icon: Globe,
-      title: 'eduroam',
+      title: 'eduroam Integration',
       description: 'Global WiFi roaming service for researchers and students worldwide.',
     },
     {
       icon: Cloud,
-      title: 'Cloud & Hosting',
+      title: 'Cloud & Hosting Services',
       description: 'Secure cloud infrastructure and hosting solutions for institutional needs.',
     },
     {
@@ -34,7 +34,7 @@ const Services = () => {
     },
     {
       icon: Shield,
-      title: 'Cybersecurity & Management',
+      title: 'Cybersecurity & Identity Management',
       description: 'Enterprise-grade security solutions and network management.',
     },
     {
@@ -52,7 +52,7 @@ const Services = () => {
     },
     {
       icon: BookOpen,
-      title: 'Research Support & Capacity Building',
+      title: 'Technical Support & Capacity Building',
       description: 'Training and resources to enhance research capabilities.',
     },
   ];
@@ -103,7 +103,7 @@ const Services = () => {
         </div>
       </section>
 
-      {/* Footer Links */}
+      {/* Footer Links
       <section className="py-8 bg-section-alt">
         <div className="section-container">
           <div className="flex flex-wrap justify-center gap-8 text-sm text-muted-foreground">
@@ -116,7 +116,7 @@ const Services = () => {
             © 2024 LesREN. All rights reserved.
           </p>
         </div>
-      </section>
+      </section> */}
     </Layout>
   );
 };

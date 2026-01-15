@@ -59,18 +59,29 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h4 className="font-semibold mb-4">Contact Us</h4>
-            <div className="text-footer-foreground/70 text-sm space-y-2">
-              <p>123 Main Street, Maseru</p>
-              <p>Lesotho</p>
-              <p>Phone: +266 22 123 456</p>
-              <p>Email: info@lesren.org.ls</p>
-            </div>
-          </div>
-        </div>
+  <h4 className="font-semibold mb-4">Contact Us</h4>
+
+  <div className="text-footer-foreground/70 text-sm space-y-2">
+    <p>C/O Department of Science, Technology and Innovation</p>
+    <p>Post Office Building, Floor 8</p>
+    <p>Maseru 100</p>
+
+    {/* <p>Lesotho</p> */}
+
+    <p>Phone: +266-5994-5175</p>
+    <p>Alternate: +266-5662-6984</p>
+    <p>Email: lesothoren@gmail.com</p>
+  </div>
+</div>
+</div>
+
 
         <div className="border-t border-footer-foreground/10 mt-8 pt-8 text-center text-footer-foreground/60 text-sm">
-          <p>© 2024 LesREN. All rights reserved.</p>
+          <p>© 2026 LesREN. All rights reserved.</p>
+        </div>
+
+        <div className="  mt-4 pt-4 text-center text-footer-foreground/40 text-sm">
+          <p>Designed by Impact School</p>
         </div>
       </div>
     </footer>

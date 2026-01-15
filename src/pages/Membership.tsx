@@ -15,27 +15,27 @@ import {
 
 const Membership = () => {
   const benefits = [
-    { icon: Wifi, title: 'Affordable Internet Access', description: 'Cost-effective high-speed connectivity' },
-    { icon: Globe, title: 'Global Academic Collaboration', description: 'Connect with researchers worldwide' },
-    { icon: Lightbulb, title: 'Digital Transformation Support', description: 'Guidance on digital initiatives' },
+    { icon: Wifi, title: 'Affordable Internet Access', description: 'Access high-speed internet at significantly reduced costs, enabling seamless online learning, research, and administrative operations.' },
+    { icon: Globe, title: 'Global Academic Collaboration', description: 'Connect with researchers and educators worldwide, participate in international projects, and access a wealth of global academic resources.' },
+    { icon: Lightbulb, title: 'Digital Transformation', description: 'Embrace digital technologies to enhance teaching, learning, research, and institutional management, driving innovation and efficiency.' },
   ];
 
   const whoCanJoin = [
-    { icon: GraduationCap, title: 'Higher Education Institutions', description: 'Universities, colleges, polytechnics' },
-    { icon: Building2, title: 'Technical and Vocational Institutions', description: 'TVET colleges and training centers' },
-    { icon: FlaskConical, title: 'Research Organizations', description: 'Research centers and laboratories' },
+    { icon: GraduationCap, title: 'Higher Education Institutions', description: 'Universities and colleges offering degree programs and conducting research.' },
+    { icon: Building2, title: 'Technical and Vocational Institutions', description: 'Institutions providing vocational training and skills development programs.' },
+    { icon: FlaskConical, title: 'Research Organizations', description: 'Organizations engaged in research and development activities.' },
   ];
 
   const howToJoin = [
-    { step: 'Apply', description: 'Complete the online application form' },
-    { step: 'Review', description: 'Our team reviews your application and eligibility' },
-    { step: 'Approval', description: 'Upon approval, receive membership confirmation' },
+    { step: 'Apply', description: 'Submit your membership application with required documentation.' },
+    { step: 'Review', description: 'LesREN reviews your application to ensure eligibility and alignment with our mission.' },
+    { step: 'Approval', description: 'Upon approval, LesREN assists with onboarding, including technical setup and training.' },
   ];
 
   const faqs = [
-    { question: 'What is the membership cost?', answer: 'Membership costs vary based on institution type and size. Contact us for details.' },
-    { question: 'What are the requirements for joining LesREN?', answer: 'Institutions must be registered education or research organizations in Lesotho.' },
-    { question: 'How long does the application process take?', answer: 'Typically 2-4 weeks for review and approval.' },
+    { question: 'What is the membership cost?', answer: 'Membership costs vary depending on the institution’s size, bandwidth requirements, and service level. Contact us for a customized quote.' },
+    { question: 'What are the requirements for joining LesREN?', answer: 'Eligible institutions must demonstrate a commitment to research and education, have a need for high-speed internet access, and agree to abide by LesREN’s terms and conditions.' },
+    { question: 'How long does the application process take?', answer: 'Typically 1-3 weeks for review and approval.' },
   ];
 
   return (
@@ -117,8 +117,7 @@ const Membership = () => {
           <div className="mb-16 bg-section-alt p-8 rounded-lg">
             <h2 className="text-2xl font-bold mb-4">Partner With Us</h2>
             <p className="text-muted-foreground mb-6">
-              LesREN welcomes partnership opportunities from organizations that share our vision for advancing research and education in 
-              Lesotho. We collaborate with both local and international organizations to enhance connectivity and training for students and researchers.
+            LesREN welcomes partnerships with organizations that share our vision for advancing research and education in Lesotho. We collaborate with NGOs, private sector companies, and funders to expand our reach and impact.
             </p>
             <Button asChild variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">
               <Link to="/contact">Contact Us to Discuss Partnership</Link>

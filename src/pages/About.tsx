@@ -55,11 +55,11 @@ const About = () => {
               </ul>
             </div>
 
-            <div className="bg-section-alt p-6 rounded-lg">
+            {/* <div className="bg-section-alt p-6 rounded-lg">
               <p className="text-sm text-muted-foreground">
                 © 2024 LesREN. All rights reserved.
               </p>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>

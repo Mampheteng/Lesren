@@ -19,17 +19,17 @@ const Header = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="bg-nav text-nav-foreground sticky top-0 z-50">
+    <header className="bg-white text-black sticky top-0 z-50 border-b">
       <div className="section-container">
         <div className="flex items-center justify-between h-16">
+
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <div className="flex items-center gap-1">
-              <div className="w-8 h-8 bg-accent rounded flex items-center justify-center">
-                <span className="text-accent-foreground font-bold text-sm">L</span>
-              </div>
-              <span className="font-bold text-xl">LesREN</span>
-            </div>
+            <img
+              src="/LesRen logo.png"
+              alt="LesREN Logo"
+              className="h-16 w-auto"
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -38,7 +38,9 @@ const Header = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`nav-link ${isActive(link.path) ? 'nav-link-active' : ''}`}
+                className={`nav-link text-black hover:text-accent ${
+                  isActive(link.path) ? 'text-accent font-semibold' : ''
+                }`}
               >
                 {link.name}
               </Link>
@@ -47,23 +49,37 @@ const Header = () => {
 
           {/* Desktop Actions */}
           <div className="hidden lg:flex items-center gap-3">
-            <Link to="/stakeholders" className="nav-link">
+            <Link
+              to="/stakeholders"
+              className={`nav-link text-black hover:text-accent ${
+                isActive('/stakeholders') ? 'text-accent font-semibold' : ''
+              }`}
+            >
               Stakeholders
             </Link>
-            <Link to="/challenges" className="nav-link">
+
+            <Link
+              to="/challenges"
+              className={`nav-link text-black hover:text-accent ${
+                isActive('/challenges') ? 'text-accent font-semibold' : ''
+              }`}
+            >
               Challenges
             </Link>
-            <Button asChild variant="outline" size="sm" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">
-              <Link to="/login">Member Login</Link>
-            </Button>
-            <Button asChild size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90">
+
+            {/* Join Button (KEEP GREEN) */}
+            <Button
+              asChild
+              size="sm"
+              className="bg-accent text-accent-foreground hover:bg-accent/90"
+            >
               <Link to="/membership">Join</Link>
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="lg:hidden text-nav-foreground"
+            className="lg:hidden text-black"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -73,38 +89,47 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-nav-foreground/10">
+          <div className="lg:hidden py-4 border-t border-border">
             <nav className="flex flex-col gap-3">
+
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`nav-link py-2 ${isActive(link.path) ? 'nav-link-active' : ''}`}
+                  className={`nav-link py-2 text-black hover:text-accent ${
+                    isActive(link.path) ? 'text-accent font-semibold' : ''
+                  }`}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.name}
                 </Link>
               ))}
+
               <Link
                 to="/stakeholders"
-                className="nav-link py-2"
+                className="nav-link py-2 text-black hover:text-accent"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Stakeholders
               </Link>
+
               <Link
                 to="/challenges"
-                className="nav-link py-2"
+                className="nav-link py-2 text-black hover:text-accent"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Challenges
               </Link>
+
               <div className="flex gap-3 pt-4">
-                <Button asChild variant="outline" size="sm" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">
-                  <Link to="/login" onClick={() => setIsMenuOpen(false)}>Member Login</Link>
-                </Button>
-                <Button asChild size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                  <Link to="/membership" onClick={() => setIsMenuOpen(false)}>Join</Link>
+                <Button
+                  asChild
+                  size="sm"
+                  className="bg-accent text-accent-foreground hover:bg-accent/90"
+                >
+                  <Link to="/membership" onClick={() => setIsMenuOpen(false)}>
+                    Join
+                  </Link>
                 </Button>
               </div>
             </nav>

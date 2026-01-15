@@ -23,41 +23,62 @@ import heroImage5 from '@/assets/hero/lesotho-network-5.jpg';
 
 const heroImages = [heroImage1, heroImage2, heroImage3, heroImage4, heroImage5];
 
-const Index = () => {
+// Types for institutions
+interface Institution {
+  name: string;
+  type?: 'University' | 'College' | 'Polytechnic' | 'Health' | 'Nursing';
+}
+
+interface ResourceCategory {
+  icon: React.ElementType;
+  title: string;
+}
+
+const Index: React.FC = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  // Auto-rotate images every 5 seconds
+  // Auto-rotate hero images every 5 seconds
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
+      setCurrentImageIndex(prev => (prev + 1) % heroImages.length);
     }, 5000);
     return () => clearInterval(interval);
   }, []);
 
+  // Key Services
   const keyServices = [
-    { icon: Wifi, title: 'High-Speed Connectivity', description: 'Reliable internet infrastructure' },
+    { icon: Wifi, title: 'High-Speed Internet', description: 'Reliable internet infrastructure' },
+    { icon: Wifi, title: 'Affordable Connectivity', description: 'Reliable internet infrastructure' },
     { icon: Globe, title: 'Global Research Collaboration', description: 'Connect with researchers worldwide' },
-    { icon: FlaskConical, title: 'Support for Research', description: 'Resources and tools for innovation' },
+    { icon: FlaskConical, title: 'Support for E-Learning', description: 'Resources and tools for innovation' },
     { icon: Shield, title: 'Data Security', description: 'Enterprise-grade security solutions' },
   ];
 
-  const institutions = [
-    { name: 'National University of Lesotho', type: 'University' },
-    { name: 'Lesotho College of Education', type: 'College' },
-    { name: 'Lerotholi Polytechnic', type: 'Polytechnic' },
-    { name: 'Limkokwing University', type: 'University' },
-    { name: 'National Health Training College', type: 'Health' },
-    { name: 'Mount Moorosi College of Nursing', type: 'Nursing' },
-    { name: 'Paray School of Nursing', type: 'Nursing' },
-    { name: 'Scott College of Nursing', type: 'Nursing' },
-  ];
+  // Categorized institutions
+  const institutions = {
+    universitiesAndColleges: [
+      { name: 'National University of Lesotho', type: 'University' },
+      { name: 'Botho University', type: 'College' },
+      { name: 'Lerotholi Polytechnic', type: 'Polytechnic' },
+      { name: 'Limkokwing University of Creative Technology', type: 'University' },
+      { name: 'Lesotho Agricultural College', type: 'University' },
+      { name: 'Centre for Accounting Studies', type: 'University' },
+    ],
+    healthAndNursing: [
+      { name: 'National Health Training College' },
+      { name: 'Maluti Adventist College' },
+      { name: 'Roma College of Nursing' },
+      { name: 'Paray School of Nursing' },
+      { name: 'Scott College of Nursing' },
+    ],
+    tvet: [
+      { name: 'Holberton School Lesotho' },
+      { name: 'LIPAM' },
+      { name: 'IDM' },
+    ],
+  };
 
-  const tvetInstitutions = [
-    { name: 'Instructor Action Learning Centre' },
-    { name: 'LVTMA' },
-    { name: 'NUL' },
-  ];
-
+  // News items
   const newsItems = [
     {
       title: 'LesREN Announces New Partnership with Global Tech Firm',
@@ -66,7 +87,8 @@ const Index = () => {
     },
   ];
 
-  const resourceCategories = [
+  // Resource categories
+  const resourceCategories: ResourceCategory[] = [
     { icon: BookOpen, title: 'Brochures' },
     { icon: FileText, title: 'Membership Forms' },
     { icon: FileText, title: 'Policy Documents' },
@@ -75,9 +97,8 @@ const Index = () => {
 
   return (
     <Layout>
-      {/* Hero Section with Photo Slideshow */}
+      {/* Hero Section */}
       <section className="hero-section relative overflow-hidden">
-        {/* Photo Slideshow Background */}
         <div className="absolute inset-0 z-0">
           {heroImages.map((image, index) => (
             <div
@@ -86,33 +107,30 @@ const Index = () => {
                 index === currentImageIndex ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              <img 
-                src={image} 
+              <img
+                src={image}
                 alt={`Lesotho Research and Education - Scene ${index + 1}`}
                 className="w-full h-full object-cover"
               />
             </div>
           ))}
-          {/* Dark overlay for text readability */}
           <div className="absolute inset-0 bg-primary/60" />
         </div>
 
-        {/* Slideshow Indicators */}
+        {/* Slideshow indicators */}
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex gap-2">
           {heroImages.map((_, index) => (
             <button
               key={index}
               onClick={() => setCurrentImageIndex(index)}
               className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                index === currentImageIndex 
-                  ? 'bg-accent scale-110' 
-                  : 'bg-white/50 hover:bg-white/80'
+                index === currentImageIndex ? 'bg-accent scale-110' : 'bg-white/50 hover:bg-white/80'
               }`}
               aria-label={`Go to slide ${index + 1}`}
             />
           ))}
         </div>
-        
+
         <div className="section-container relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
@@ -155,10 +173,11 @@ const Index = () => {
       <section className="py-16">
         <div className="section-container">
           <h2 className="text-2xl font-bold mb-2">Our Member Institutions</h2>
-          <p className="text-muted-foreground mb-8">Universities & Colleges</p>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            {institutions.map((inst, index) => (
+
+          {/* Universities & Colleges */}
+          <p className="text-muted-foreground mb-4">Universities & Colleges</p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+            {institutions.universitiesAndColleges.map((inst, index) => (
               <div key={index} className="institution-card">
                 <div className="w-12 h-12 mx-auto mb-3 bg-muted rounded-full flex items-center justify-center">
                   {inst.type === 'University' ? (
@@ -172,37 +191,35 @@ const Index = () => {
             ))}
           </div>
 
-          <div className="mb-8">
-            <h3 className="text-lg font-semibold mb-4">Health & Nursing</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {institutions.filter(i => i.type === 'Nursing' || i.type === 'Health').map((inst, index) => (
-                <div key={index} className="institution-card">
-                  <div className="w-10 h-10 mx-auto mb-2 bg-muted rounded-full flex items-center justify-center">
-                    <Building2 className="w-5 h-5 text-muted-foreground" />
-                  </div>
-                  <p className="text-xs font-medium">{inst.name}</p>
+          {/* Health & Nursing */}
+          <h3 className="text-lg font-semibold mb-4">Health & Nursing</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+            {institutions.healthAndNursing.map((inst, index) => (
+              <div key={index} className="institution-card">
+                <div className="w-10 h-10 mx-auto mb-2 bg-muted rounded-full flex items-center justify-center">
+                  <Building2 className="w-5 h-5 text-muted-foreground" />
                 </div>
-              ))}
-            </div>
+                <p className="text-xs font-medium">{inst.name}</p>
+              </div>
+            ))}
           </div>
 
-          <div>
-            <h3 className="text-lg font-semibold mb-4">TVET</h3>
-            <div className="grid grid-cols-3 gap-4">
-              {tvetInstitutions.map((inst, index) => (
-                <div key={index} className="institution-card">
-                  <div className="w-10 h-10 mx-auto mb-2 bg-muted rounded-full flex items-center justify-center">
-                    <Building2 className="w-5 h-5 text-muted-foreground" />
-                  </div>
-                  <p className="text-xs font-medium">{inst.name}</p>
+          {/* TVET */}
+          <h3 className="text-lg font-semibold mb-4">TVET</h3>
+          <div className="grid grid-cols-3 md:grid-cols-4 gap-4">
+            {institutions.tvet.map((inst, index) => (
+              <div key={index} className="institution-card">
+                <div className="w-10 h-10 mx-auto mb-2 bg-muted rounded-full flex items-center justify-center">
+                  <Building2 className="w-5 h-5 text-muted-foreground" />
                 </div>
-              ))}
-            </div>
+                <p className="text-xs font-medium">{inst.name}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* News and Updates */}
+      {/* News & Updates */}
       <section className="py-16 bg-section-alt">
         <div className="section-container">
           <div className="flex justify-between items-center mb-8">
