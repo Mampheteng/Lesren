@@ -9,29 +9,48 @@ const Footer = () => {
 
           {/* About */}
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              {/* Logo Image from public folder */}
-              <img 
-                src="/LesRen logo.png" 
-                alt="LesREN Logo" 
-                className="w-20 h-20 object-contain"
-              />
-              {/* <span className="font-bold text-xl">LesREN</span> */}
+            {/* Logo in white card */}
+            <div className="mb-4">
+              <div className="inline-flex items-center justify-center bg-white rounded-lg p-3 shadow-sm">
+                <img
+                  src="/LesRen logo.png"
+                  alt="LesREN Logo"
+                  className="w-16 h-16 object-contain"
+                />
+              </div>
             </div>
+
             <p className="text-footer-foreground/70 text-sm mb-4">
-              Lesotho Research and Education Network - Connecting institutions for innovation and research.
+              Lesotho Research and Education Network – Connecting institutions for innovation and research.
             </p>
+
             <div className="flex gap-4">
-              <a href="#" className="text-footer-foreground/70 hover:text-accent transition-colors">
+              <a
+                href="#"
+                className="text-footer-foreground/70 hover:text-accent transition-colors"
+                aria-label="Facebook"
+              >
                 <Facebook size={20} />
               </a>
-              <a href="#" className="text-footer-foreground/70 hover:text-accent transition-colors">
+              {/* <a
+                href="#"
+                className="text-footer-foreground/70 hover:text-accent transition-colors"
+                aria-label="Twitter"
+              >
                 <Twitter size={20} />
-              </a>
-              <a href="#" className="text-footer-foreground/70 hover:text-accent transition-colors">
+              </a> */}
+              <a
+                href="#"
+                className="text-footer-foreground/70 hover:text-accent transition-colors"
+                aria-label="LinkedIn"
+              >
                 <Linkedin size={20} />
               </a>
-              <a href="#" className="text-footer-foreground/70 hover:text-accent transition-colors">
+              <a
+                href="mailto:lesothoren@gmail.com"
+                className="text-footer-foreground/70 hover:text-accent transition-colors"
+                aria-label="Email"
+              >
                 <Mail size={20} />
               </a>
             </div>
@@ -56,8 +75,8 @@ const Footer = () => {
               <Link to="/stakeholders" className="footer-link">Stakeholders</Link>
               <Link to="/challenges" className="footer-link">Challenges</Link>
               <Link to="/executive" className="footer-link">Executive Committee</Link>
-              <a href="#" className="footer-link">Privacy Policy</a>
-              <a href="#" className="footer-link">Terms of Service</a>
+              <Link to="/privacy-policy" className="footer-link">Privacy Policy</Link>
+              <Link to="/terms-of-service" className="footer-link">Terms of Service</Link>
             </nav>
           </div>
 
@@ -73,15 +92,16 @@ const Footer = () => {
               <p>Email: lesothoren@gmail.com</p>
             </div>
           </div>
+
         </div>
 
         {/* Footer Bottom */}
         <div className="border-t border-footer-foreground/10 mt-8 pt-8 text-center text-footer-foreground/60 text-sm">
-          <p>© 2026 LesREN. All rights reserved.</p>
+          © 2026 LesREN. All rights reserved.
         </div>
 
-        <div className="mt-4 pt-4 text-center text-footer-foreground/40 text-sm">
-          <p>Designed by Impact School</p>
+        <div className="mt-4 text-center text-footer-foreground/40 text-sm">
+          Designed by Impact School
         </div>
       </div>
     </footer>

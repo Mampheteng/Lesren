@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { MapPin, Phone, Mail, Clock, Facebook, Twitter, Linkedin } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Facebook, Linkedin } from 'lucide-react';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -26,11 +26,28 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: MapPin, label: 'Address', value: 'C/O Department of Science, Technology and Innovation' },
-
-    { icon: Phone, label: 'Phone', value: '+266-5994-5175 +266-5662-6984' },
-    { icon: Mail, label: 'Email', value: 'lesothoren@gmail.com' },
-    { icon: Clock, label: 'Hours', value: 'Monday - Friday: 8:00 AM - 4:00 PM' },
+    {
+      icon: MapPin,
+      label: 'Address',
+      value: `C/O Department of Science, Technology and Innovation
+Post Office Building, Floor 8
+Maseru 100`,
+    },
+    {
+      icon: Phone,
+      label: 'Phone',
+      value: '+266-5994-5175 / +266-5662-6984',
+    },
+    {
+      icon: Mail,
+      label: 'Email',
+      value: 'lesothoren@gmail.com',
+    },
+    {
+      icon: Clock,
+      label: 'Hours',
+      value: 'Monday - Friday: 8:00 AM - 4:00 PM',
+    },
   ];
 
   return (
@@ -122,7 +139,7 @@ const Contact = () => {
                       </div>
                       <div>
                         <p className="text-sm text-muted-foreground">{item.label}</p>
-                        <p className="font-medium">{item.value}</p>
+                        <p className="font-medium whitespace-pre-line">{item.value}</p>
                       </div>
                     </div>
                   ))}
@@ -131,25 +148,32 @@ const Contact = () => {
                 <div className="mt-8 pt-6 border-t border-border">
                   <h3 className="font-semibold mb-4">Follow Us</h3>
                   <div className="flex gap-4">
-                    <a href="#" className="w-10 h-10 bg-primary text-primary-foreground rounded-lg flex items-center justify-center hover:bg-primary/90 transition-colors">
+                    <a
+                      href="#"
+                      className="w-10 h-10 bg-primary text-primary-foreground rounded-lg flex items-center justify-center hover:bg-primary/90 transition-colors"
+                    >
                       <Facebook className="w-5 h-5" />
                     </a>
-                    <a href="#" className="w-10 h-10 bg-primary text-primary-foreground rounded-lg flex items-center justify-center hover:bg-primary/90 transition-colors">
-                      <Twitter className="w-5 h-5" />
-                    </a>
-                    <a href="#" className="w-10 h-10 bg-primary text-primary-foreground rounded-lg flex items-center justify-center hover:bg-primary/90 transition-colors">
+                    <a
+                      href="#"
+                      className="w-10 h-10 bg-primary text-primary-foreground rounded-lg flex items-center justify-center hover:bg-primary/90 transition-colors"
+                    >
                       <Linkedin className="w-5 h-5" />
                     </a>
                   </div>
                 </div>
               </div>
 
-              {/* Map Placeholder */}
-              <div className="bg-muted rounded-lg h-64 flex items-center justify-center">
-                <div className="text-center text-muted-foreground">
-                  <MapPin className="w-12 h-12 mx-auto mb-2 opacity-50" />
-                  <p>Map - Maseru, Lesotho</p>
-                </div>
+              {/* Map Embed */}
+              <div className="rounded-lg overflow-hidden h-64">
+                <iframe
+                  src="https://www.google.com/maps?q=-29.31359,27.48233&hl=es;z=17&output=embed"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                ></iframe>
               </div>
             </div>
           </div>
