@@ -25,13 +25,13 @@ const Footer = () => {
             </p>
 
             <div className="flex gap-4">
-              <a
+              {/* <a
                 href="#"
                 className="text-footer-foreground/70 hover:text-accent transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook size={20} />
-              </a>
+              </a> */}
               {/* <a
                 href="#"
                 className="text-footer-foreground/70 hover:text-accent transition-colors"
@@ -40,19 +40,20 @@ const Footer = () => {
                 <Twitter size={20} />
               </a> */}
               <a
-                href="#"
-                className="text-footer-foreground/70 hover:text-accent transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={20} />
-              </a>
-              <a
-                href="mailto:lesothoren@gmail.com"
-                className="text-footer-foreground/70 hover:text-accent transition-colors"
-                aria-label="Email"
-              >
-                <Mail size={20} />
-              </a>
+  href="https://www.linkedin.com/company/108229002/"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="w-10 h-10 bg-primary text-primary-foreground rounded-lg flex items-center justify-center hover:bg-primary/90 transition-colors"
+>
+  <Linkedin className="w-5 h-5" />
+</a>
+<a
+    href="mailto:lesothoren@gmail.com"
+    className="w-10 h-10 text-footer-foreground/70 hover:text-accent flex items-center  rounded-lg transition-colors"
+    aria-label="Email"
+  >
+    <Mail className="w-5 h-5" />
+  </a>
             </div>
           </div>
 

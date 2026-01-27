@@ -6,7 +6,7 @@ import malehloholonoMosala from '@/assets/team/malehlohonolo-mosala.jpg';
 import semonkongThabo from '@/assets/team/semonkong-thabo.jpg';
 import liketsoMohapi from '@/assets/team/liketso-mohapi.jpg';
 import thaboNtsasa from '@/assets/team/thabo-ntsasa.jpg';
-import mphoKoatsa from '@/assets/team/mpho-koatsa.jpg';
+import mamonahengkoenane from '@/assets/team/MamonahengKoenane.jpg';
 import sebabatsokhonthu from '@/assets/team/Sebabatso.jpg';
 import sebolongoaneKoatsa from '@/assets/team/sebolongoane-koatsa.jpg';
 import ntebohengMokete from '@/assets/team/nteboheng-mokete.jpg';
@@ -49,11 +49,11 @@ const Executive = () => {
       // image: thaboNtsasa,
     },
     {
-      name: 'Mr. Pheta Koenane',
+      name: 'Mrs. Mamonaheng Koenane',
       title: 'Ordinary Member',
       institution: 'Impact School Lesotho',
       location: 'Maseru',
-      // image: mphoKoatsa,
+      image: mamonahengkoenane,
     },
     {
       name: 'Ms. Sebabatso Khonthu',

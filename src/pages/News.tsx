@@ -5,7 +5,7 @@ const News = () => {
   const pressReleases = [
     {
       title: 'Launch of LesREN in Maseru',
-      date: 'January 5, 2024',
+      date: 'February 5, 2026',
       excerpt: 'Official launch ceremony marks the beginning of a new era for research and education connectivity in Lesotho.',
     },
     {
@@ -45,9 +45,9 @@ const News = () => {
                 </div>
                 <h3 className="font-semibold text-lg mb-2">{release.title}</h3>
                 <p className="text-muted-foreground">{release.excerpt}</p>
-                <a href="#" className="inline-flex items-center gap-1 text-accent hover:text-accent/80 text-sm font-medium mt-4">
+                {/* <a href="#" className="inline-flex items-center gap-1 text-accent hover:text-accent/80 text-sm font-medium mt-4">
                   Read More <ExternalLink className="w-4 h-4" />
-                </a>
+                </a> */}
               </div>
             ))}
           </div>
